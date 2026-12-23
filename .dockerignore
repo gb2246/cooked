@@ -1,0 +1,6 @@
+my-chat-app
+target
+.env
+.env.*
+.git
+*.mov

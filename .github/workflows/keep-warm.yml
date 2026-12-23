@@ -1,0 +1,12 @@
+# Pings the backend so the free Render server is less often asleep when someone visits.
+# Set the repository variable BACKEND_URL (Settings → Secrets and variables → Actions → Variables).
+name: Keep warm
+on:
+  schedule:
+    - cron: "*/14 2-18 * * *"   # every 14 min, roughly 7:30 AM to midnight India time
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -s -m 90 "${{ vars.BACKEND_URL }}/api/health" || true

@@ -1,0 +1,476 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= COLOR TOKENS ================= */
+:root {
+  --bg: #fff6b9;
+  --pink: #FFADC5;
+  --mint: #acd698;
+  --matcha: #a8d470;
+}
+
+/* ================= BODY ================= */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  background-color: var(--bg);
+  min-height: 100vh;
+}
+
+/* ================= LOGIN PAGE ================= */
+.login-box {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg);
+  padding: 2rem;
+}
+
+.login-box .brand {
+  font-size: 4.5rem;
+  margin-bottom: 3rem;
+  color: var(--pink);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.login-box input {
+  width: 100%;
+  max-width: 440px;
+  padding: 1.2rem 1.8rem;
+  margin-bottom: 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255,173,197,0.25), rgba(200,230,160,0.25));
+  color: #777;
+  font-size: 1.1rem;
+  outline: none;
+}
+
+/* ================= AUTH BUTTONS ================= */
+.auth-buttons {
+  display: flex;
+  gap: 1.2rem;
+  width: 100%;
+  max-width: 440px;
+  margin-top: 1.5rem;
+}
+
+.login-btn {
+  flex: 1;
+  padding: 1.2rem 2.5rem;
+  font-size: 1.2rem;
+  background: var(--pink);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.register-btn {
+  flex: 1;
+  padding: 1.2rem 2.5rem;
+  font-size: 1.15rem;
+  background: var(--matcha);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ================= CHAT APP ================= */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--bg);
+}
+
+/* ================= HEADER ================= */
+.header {
+  width: 100%;
+  padding: 1.4rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg);
+  border-bottom: 2px dashed #e8c9b0;
+  position: relative;
+}
+
+.header h1 {
+  font-size: 2.8rem;
+  color: var(--pink);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.logout-btn {
+  position: absolute;
+  right: 2rem;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  background: var(--pink);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ================= MESSAGES ================= */
+.messages {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ================= WELCOME ================= */
+.welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.welcome-avatar {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+.welcome p {
+  font-size: 1.25rem;
+  color: var(--matcha);
+  font-weight: 600;
+}
+
+/* ================= CHAT BUBBLES ================= */
+.message {
+  display: flex;
+  flex-direction: column;
+}
+
+.message.user {
+  align-items: flex-end;
+}
+
+.message.ai {
+  align-items: flex-start;
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 1.1rem 1.6rem;
+  border-radius: 22px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.message.user .bubble {
+  background-color: var(--pink);
+  color: #ffffff;
+}
+
+.message.ai .bubble {
+  background-color: var(--matcha);
+  color: #ffffff;
+}
+
+/* ================= THINKING BUBBLE ================= */
+.bubble.thinking {
+  background-color: var(--matcha);
+  color: #ffffff;
+  font-size: 1.4rem;
+  letter-spacing: 0.2em;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* ================= INPUT AREA ================= */
+.input-area {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 2rem;
+  background-color: var(--bg);
+  border-top: 1px solid #F1E1D6;
+}
+
+.input-area input {
+  flex: 1;
+  max-width: 650px;
+  padding: 1.3rem 1.8rem;
+  border-radius: 999px;
+  border: 2px solid var(--pink);
+  background-color: var(--matcha);
+  font-size: 1.05rem;
+  margin-right: 1rem;
+  outline: none;
+  color: #fff;
+  font-weight: 400;
+}
+
+.input-area input::placeholder {
+  color: rgba(255,255,255,0.75);
+  font-weight: 400;
+}
+
+.input-area button {
+  padding: 1.3rem 2.4rem;
+  font-size: 1.1rem;
+  background: var(--matcha);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ================= OPTIONS BAR ================= */
+.options-bar {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.option {
+  padding: 0.9rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--pink);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.option:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.option.active {
+  background-color: var(--matcha);
+  transform: scale(1.08);
+}
+
+/* ================= VIEW RECIPE BUTTON ================= */
+.recipe-trigger {
+  margin-top: 0.5rem;
+}
+
+.view-recipe-btn {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--matcha);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ================= RECIPE OVERLAY ================= */
+.recipe-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.recipe-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  border: 2px solid var(--pink);
+}
+
+.recipe-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.recipe-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.recipe-emoji { font-size: 2rem; }
+
+.recipe-header h3 {
+  color: var(--pink);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.recipe-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.recipe-section { margin-top: 0.8rem; }
+
+.recipe-label {
+  font-weight: 700;
+  color: var(--mint);
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.recipe-card ul,
+.recipe-card ol {
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.8;
+}
+/* ================= ANIMATIONS ================= */
+
+/* Brand pops in on load */
+.brand {
+  animation: brandPop 0.6s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes brandPop {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Avatar floats gently */
+.welcome-avatar {
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-10px); }
+}
+
+/* Welcome text fades up */
+.welcome p {
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+
+/* Messages slide up when they appear */
+.message {
+  animation: fadeUp 0.4s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Option buttons bounce on hover */
+.option {
+  transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), background 0.15s;
+}
+.option:hover { transform: scale(1.12); }
+.option:active { transform: scale(0.9); }
+
+/* Option pops when toggled active */
+.option.active {
+  animation: softPop 0.25s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes softPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Send + logout + login + register buttons */
+.input-area button,
+.logout-btn,
+.login-btn,
+.register-btn,
+.view-recipe-btn {
+  transition: transform 0.15s cubic-bezier(.34,1.56,.64,1);
+}
+.input-area button:hover,
+.logout-btn:hover,
+.login-btn:hover,
+.register-btn:hover,
+.view-recipe-btn:hover { transform: scale(1.07); }
+
+.input-area button:active,
+.logout-btn:active,
+.login-btn:active,
+.register-btn:active,
+.view-recipe-btn:active { transform: scale(0.93); }
+
+/* Login box fades in */
+.login-box {
+  animation: fadeUp 0.5s ease both;
+}
+
+/* Recipe overlay fades in */
+.recipe-overlay {
+  animation: overlayIn 0.25s ease both;
+}
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Recipe card springs up */
+.recipe-card {
+  animation: cardSpring 0.4s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes cardSpring {
+  from { transform: translateY(40px) scale(0.95); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Input field focus glow */
+.input-area input {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.input-area input:focus {
+  transform: scaleX(1.01);
+  box-shadow: 0 0 0 3px rgba(168, 212, 112, 0.3);
+}
