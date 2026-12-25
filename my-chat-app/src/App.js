@@ -12,6 +12,35 @@ const getSessionId = () => {
   return id;
 };
 
+/* Turns the AI's simple markdown (**bold**, lists, line breaks) into tidy React elements */
+const inline = (text, key) =>
+  text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**")
+      ? <strong key={`${key}-${i}`}>{part.slice(2, -2)}</strong>
+      : part.replace(/^#+\s*/, "").replace(/(^|\s)\*(\S[^*]*)\*/g, "$1$2"));
+
+const Formatted = ({ text }) => {
+  const blocks = [];
+  let list = null;
+  String(text || "").split(/\n/).forEach((raw, i) => {
+    const line = raw.trim();
+    const bullet = line.match(/^[-*•]\s+(.*)/);
+    const numbered = line.match(/^(\d+)[.)]\s+(.*)/);
+    if (bullet || numbered) {
+      const type = bullet ? "ul" : "ol";
+      if (!list || list.type !== type) { list = { type, items: [] }; blocks.push(list); }
+      list.items.push(inline((bullet || numbered)[bullet ? 1 : 2], `li${i}`));
+    } else {
+      list = null;
+      if (line) blocks.push({ type: "p", content: inline(line, `p${i}`) });
+    }
+  });
+  return blocks.map((b, i) =>
+    b.type === "p" ? <p key={i} className="md-p">{b.content}</p>
+    : b.type === "ul" ? <ul key={i} className="md-list">{b.items.map((it, j) => <li key={j}>{it}</li>)}</ul>
+    : <ol key={i} className="md-list">{b.items.map((it, j) => <li key={j}>{it}</li>)}</ol>);
+};
+
 const OPTIONS = {
   sweet:   { label: "Sweet",   emoji: "🍰" },
   savoury: { label: "Savoury", emoji: "🍕" },
@@ -194,6 +223,7 @@ function App() {
           type="password"
           placeholder="Password"
           onChange={e => setPassword(e.target.value)}
+          onKeyDown={e => e.key === "Enter" && login()}
         />
         <div className="auth-buttons">
           <button className="login-btn"   onClick={login}>Login</button>
@@ -231,7 +261,7 @@ function App() {
         ) : (
           messages.map(m => (
             <div key={m.id} className={`message ${m.sender}`}>
-              <div className="bubble">{m.text}</div>
+              <div className="bubble">{m.sender === "ai" ? <Formatted text={m.text} /> : m.text}</div>
               {m.recipe && (
                 <div className="recipe-trigger">
                   <button
@@ -278,7 +308,7 @@ function App() {
               <div className="recipe-section">
                 <p className="recipe-label">Ingredients</p>
                 <ul>
-                  {msg.recipe.ingr.map((item, idx) => (
+                  {(msg.recipe.ingr || []).map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}
                 </ul>
@@ -287,7 +317,7 @@ function App() {
               <div className="recipe-section">
                 <p className="recipe-label">Steps</p>
                 <ol>
-                  {msg.recipe.steps.map((step, idx) => (
+                  {(msg.recipe.steps || []).map((step, idx) => (
                     <li key={idx}>{step}</li>
                   ))}
                 </ol>
@@ -317,16 +347,16 @@ function App() {
 
       {/* DIET OPTIONS */}
       <div className="options-bar">
-        <button className={`option ${diet === "veg"    ? "active" : ""}`} onClick={() => setDiet("veg")}>🥦 Veg</button>
-        <button className={`option ${diet === "vegan"  ? "active" : ""}`} onClick={() => setDiet("vegan")}>🌱 Vegan</button>
-        <button className={`option ${diet === "nonveg" ? "active" : ""}`} onClick={() => setDiet("nonveg")}>🍗 Non-Veg</button>
+        <button className={`option ${diet === "veg"    ? "active" : ""}`} onClick={() => setDiet(d => d === "veg" ? null : "veg")}>🥦 Veg</button>
+        <button className={`option ${diet === "vegan"  ? "active" : ""}`} onClick={() => setDiet(d => d === "vegan" ? null : "vegan")}>🌱 Vegan</button>
+        <button className={`option ${diet === "nonveg" ? "active" : ""}`} onClick={() => setDiet(d => d === "nonveg" ? null : "nonveg")}>🍗 Non-Veg</button>
       </div>
 
       {/* PRICE OPTIONS */}
       <div className="options-bar">
-        <button className={`option ${price === "budget"   ? "active" : ""}`} onClick={() => setPrice("budget")}>🪙 Budget</button>
-        <button className={`option ${price === "moderate" ? "active" : ""}`} onClick={() => setPrice("moderate")}>💵 Moderate</button>
-        <button className={`option ${price === "premium"  ? "active" : ""}`} onClick={() => setPrice("premium")}>💸 Premium</button>
+        <button className={`option ${price === "budget"   ? "active" : ""}`} onClick={() => setPrice(p => p === "budget" ? null : "budget")}>🪙 Budget</button>
+        <button className={`option ${price === "moderate" ? "active" : ""}`} onClick={() => setPrice(p => p === "moderate" ? null : "moderate")}>💵 Moderate</button>
+        <button className={`option ${price === "premium"  ? "active" : ""}`} onClick={() => setPrice(p => p === "premium" ? null : "premium")}>💸 Premium</button>
       </div>
 
       {/* ALLERGY OPTIONS */}
@@ -342,7 +372,7 @@ function App() {
           <button
             key={key}
             className={`option ${selectedOption === key ? "active" : ""}`}
-            onClick={() => setSelectedOption(key)}
+            onClick={() => setSelectedOption(o => o === key ? null : key)}
           >
             {OPTIONS[key].emoji} {OPTIONS[key].label}
           </button>

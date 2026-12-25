@@ -163,6 +163,12 @@ public class OpenRouterClient {
   // =====================================================================
   // VALIDATION — checks user message against forbidden words
   // =====================================================================
+  /** True when the word appears as a whole word (or plural), not inside another word. */
+  private static boolean mentions(String text, String word) {
+    return java.util.regex.Pattern.compile("\\b" + java.util.regex.Pattern.quote(word) + "(s|es)?\\b")
+        .matcher(text).find();
+  }
+
   private Map<String, Object> validateRequest(
       String diet, String price, JSONArray allergies, String mode, String question) {
 
@@ -183,12 +189,12 @@ public class OpenRouterClient {
 
     if (mode != null && MODE_FORBIDDEN.containsKey(mode))
       for (String item : MODE_FORBIDDEN.get(mode))
-        if (q.contains(item))
+        if (mentions(q, item))
           return Map.of("response", mode + " mode selected. '" + item + "' does not match.");
 
     if (price != null && PRICE_FORBIDDEN.containsKey(price))
       for (String item : PRICE_FORBIDDEN.get(price))
-        if (q.contains(item))
+        if (mentions(q, item))
           return Map.of("response", price + " budget selected. '" + item + "' is not suitable.");
 
     return null;
@@ -225,17 +231,15 @@ public Map<String, Object> chat(@RequestBody Map<String, Object> request, HttpSe
         memory.putIfAbsent(sessionId, new ArrayList<>());
         List<JSONObject> history = memory.get(sessionId);
 
-        // ✅ system message only once
-        if (history.isEmpty()) {
-            history.add(new JSONObject()
-                .put("role", "system")
-                .put("content",
-                    "You are a helpful cooking assistant. " +
-                    "Remember user preferences like ingredients they like or dislike. " +
-                    buildFilters(diet, mode, price, allergies)
-                )
-            );
-        }
+        // system message first, refreshed every turn so changed filters apply straight away
+        JSONObject system = new JSONObject()
+            .put("role", "system")
+            .put("content",
+                "You are a helpful cooking assistant. " +
+                "Remember user preferences like ingredients they like or dislike. " +
+                buildFilters(diet, mode, price, allergies));
+        if (history.isEmpty()) history.add(system);
+        else history.set(0, system);
 
         // ✅ user message
         history.add(new JSONObject()
