@@ -20,3 +20,9 @@ Secrets live only in `.env` (ignored by git) and in the hosting settings, never 
 The free Render server sleeps after 15 minutes without visitors, which made the first visit slow. An UptimeRobot monitor checks `/api/health` every 5 minutes, so the server stays awake and I get an email if it ever goes down.
 
 Designed and built by **Gayatri Bedekar**.
+
+## Staying fast
+
+The free Render server sleeps after 15 minutes without visitors, which made the first visit slow. An UptimeRobot monitor checks `/api/health` every 5 minutes, so the server stays awake and I get an email if it ever goes down.
+
+Designed and built by **Gayatri Bedekar**.
