@@ -14,3 +14,9 @@ A cooking assistant: tell it what you're in the mood for (sweet, savoury, quick,
 3. Frontend: `cd my-chat-app && npm install && npm start`. It opens http://localhost:3000.
 
 Secrets live only in `.env` (ignored by git) and in the hosting settings, never in the code.
+
+## Staying fast
+
+The free Render server sleeps after 15 minutes without visitors, which made the first visit slow. An UptimeRobot monitor checks `/api/health` every 5 minutes, so the server stays awake and I get an email if it ever goes down.
+
+Designed and built by **Gayatri Bedekar**.
